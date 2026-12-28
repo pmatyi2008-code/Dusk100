@@ -6,7 +6,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 // Minecraft Java 26.4.1 only. Leave game files and simulation distance alone.
-public final class Alkony100 implements ClassFileTransformer {
+public final class Dusk100 implements ClassFileTransformer {
     record Limit(int index, String hash) {}
     static final Map<String, Limit> limits = Map.of(
         // Options constructor: high-memory end of the render distance slider
@@ -31,12 +31,12 @@ public final class Alkony100 implements ClassFileTransformer {
         for(var item:limits.entrySet()) {
             try(var in=ClassLoader.getSystemResourceAsStream(item.getKey()+".class")) {
                 if(in==null || !matches(in.readAllBytes(), item.getValue())) {
-                    System.err.println("[Alkony100] Unsupported game build. Keeping original limits.");
+                    System.err.println("[Dusk100] Unsupported game build. Keeping original limits.");
                     return;
                 }
             }
         }
-        inst.addTransformer(new Alkony100());
+        inst.addTransformer(new Dusk100());
     }
     public byte[] transform(ClassLoader cl,String name,Class<?> type,ProtectionDomain domain,byte[] data) {
         if(name==null) return null;
@@ -62,7 +62,7 @@ public final class Alkony100 implements ClassFileTransformer {
             copy[limit.index]=100;
         }
         loaded.add(name);
-        System.out.println("[Alkony100] Loaded: "+name);
+        System.out.println("[Dusk100] Loaded: "+name);
         return copy;
     }
 }
